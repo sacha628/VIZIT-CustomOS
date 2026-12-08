@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="VIZIT-CustomOS — браузерний емулятор інтерфейсу домофона.">
+  <title>VIZIT-CustomOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="device-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">V</span><div><strong>VIZIT</strong><small>CustomOS</small></div></div>
+      <div class="top-status"><span class="status-dot"></span><span id="connection-status">Емулятор активний</span><span id="clock">--:--</span></div>
+    </header>
+
+    <section class="screen" aria-live="polite">
+      <section class="view active" id="home-view">
+        <div class="welcome">
+          <p class="eyebrow">СИСТЕМА ДОМОФОНА</p>
+          <h1>Вітаємо</h1>
+          <p class="muted">Оберіть дію на екрані</p>
+        </div>
+        <div class="home-grid">
+          <button class="tile tile-primary" data-view="dial"><span class="tile-icon">⌨</span><strong>Виклик</strong><small>Ввести номер квартири</small></button>
+          <button class="tile" data-view="contacts"><span class="tile-icon">▤</span><strong>Контакти</strong><small>Список для демонстрації</small></button>
+          <button class="tile" data-view="settings"><span class="tile-icon">⚙</span><strong>Налаштування</strong><small>Параметри емулятора</small></button>
+          <button class="tile" data-view="about"><span class="tile-icon">ⓘ</span><strong>Про систему</strong><small>Версія та інформація</small></button>
+        </div>
+        <p class="footnote">Демонстраційний режим · Фізичний домофон не підключено</p>
+      </section>
+
+      <section class="view" id="dial-view">
+        <div class="view-heading"><button class="back" data-view="home" aria-label="Назад">←</button><div><p class="eyebrow">ЗВ'ЯЗОК</p><h2>Виклик квартири</h2></div></div>
+        <p class="muted center">Введіть номер для демонстрації</p>
+        <div class="number-display" id="number-display" aria-label="Введений номер">—</div>
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button class="key-muted" data-key="clear">⌫</button><button data-key="0">0</button><button class="key-muted" data-key="reset">C</button>
+        </div>
+        <button class="action-button" id="call-button">Імітувати виклик</button>
+        <p class="feedback" id="dial-feedback">Виклик працює лише всередині емулятора.</p>
+      </section>
+
+      <section class="view" id="contacts-view">
+        <div class="view-heading"><button class="back" data-view="home">←</button><div><p class="eyebrow">ДОВІДНИК</p><h2>Контакти</h2></div></div>
+        <div class="contact-list">
+          <div class="contact"><span class="contact-avatar">К</span><div><strong>Консьєрж</strong><small>Демонстраційний контакт</small></div><span class="contact-tag">01</span></div>
+          <div class="contact"><span class="contact-avatar">А</span><div><strong>Адміністратор</strong><small>Демонстраційний контакт</small></div><span class="contact-tag">02</span></div>
+          <div class="contact"><span class="contact-avatar">С</span><div><strong>Служба підтримки</strong><small>Демонстраційний контакт</small></div><span class="contact-tag">03</span></div>
+        </div>
+        <p class="footnote">Це вигадані записи для перевірки інтерфейсу.</p>
+      </section>
+
+      <section class="view" id="settings-view">
+        <div class="view-heading"><button class="back" data-view="home">←</button><div><p class="eyebrow">ПЕРСОНАЛІЗАЦІЯ</p><h2>Налаштування</h2></div></div>
+        <div class="settings-list">
+          <label class="setting"><span><strong>Звукові ефекти</strong><small>Звук натискання кнопок</small></span><input id="sound-toggle" type="checkbox" checked><i></i></label>
+          <label class="setting"><span><strong>Великий інтерфейс</strong><small>Збільшити елементи керування</small></span><input id="large-toggle" type="checkbox"><i></i></label>
+          <div class="setting static-setting"><span><strong>Мова</strong><small>Українська</small></span><span class="setting-value">UA</span></div>
+          <div class="setting static-setting"><span><strong>Режим</strong><small>Локальна емуляція</small></span><span class="setting-value">DEMO</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="about-view">
+        <div class="view-heading"><button class="back" data-view="home">←</button><div><p class="eyebrow">ІНФОРМАЦІЯ</p><h2>Про систему</h2></div></div>
+        <div class="system-card">
+          <div class="system-logo">V</div><h3>VIZIT-CustomOS</h3><p class="muted">Браузерний емулятор інтерфейсу домофона</p>
+          <div class="info-row"><span>Версія</span><strong>0.1.0</strong></div>
+          <div class="info-row"><span>Платформа</span><strong>Web</strong></div>
+          <div class="info-row"><span>Стан</span><strong class="online">Працює локально</strong></div>
+          <div class="info-row"><span>Обладнання</span><strong>Не підключено</strong></div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="bottom-bar"><span>VIZIT-CustomOS</span><span>Експериментальний проєкт</span><span class="version">v0.1.0</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
