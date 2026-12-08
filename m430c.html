@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15191d">
+<title>VIZIT-M430C — Симулятор</title>
+<link rel="stylesheet" href="m430c.css">
+</head>
+<body>
+<main class="app">
+  <header class="header"><a href="./" class="back">← Головна</a><div class="head-title"><b>VIZIT-M430C</b><span>Браузерний симулятор</span></div><span class="demo">DEMO</span></header>
+  <section class="layout">
+    <section class="monitor-wrap">
+      <div class="monitor">
+        <div class="speaker"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="screen-frame">
+          <div class="screen" id="screen">
+            <div class="screen-top"><span id="screen-mode">ОЧІКУВАННЯ</span><span id="screen-time">--:--</span></div>
+            <div class="camera-scene" id="camera-scene">
+              <div class="scene-sky"></div><div class="scene-building"><div class="window w1"></div><div class="window w2"></div><div class="door"></div></div>
+              <div class="scene-ground"></div><div class="scene-label" id="scene-label">КАМЕРА 1 · ВХІД</div>
+            </div>
+            <div class="screen-message" id="screen-message">VIZIT<br><small>Натисніть MONITOR для перегляду</small></div>
+            <div class="screen-bottom"><span id="screen-status">СИСТЕМА ГОТОВА</span><span class="signal">● ● ●</span></div>
+          </div>
+        </div>
+        <div class="brand">VIZIT <small>М430С</small></div>
+        <div class="physical-controls">
+          <button id="monitor-btn" class="round" title="Monitor">◉<small>MONITOR</small></button>
+          <button id="call-btn" class="round" title="Імітувати виклик">♫<small>ВИКЛИК</small></button>
+          <button id="answer-btn" class="round" title="Відповісти">☎<small>ВІДПОВІСТИ</small></button>
+          <button id="unlock-btn" class="round unlock" title="Демонстраційна дія">▣<small>ЗАМОК</small></button>
+          <button id="camera-btn" class="round" title="Змінити камеру">⇄<small>КАМЕРА</small></button>
+        </div>
+        <div class="led-row"><span class="led" id="power-led"></span><small>POWER</small><span class="led" id="call-led"></span><small>CALL</small></div>
+      </div>
+      <p class="disclaimer">Віртуальна модель для демонстрації. Не підключається до справжнього домофона.</p>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><span class="eyebrow">ПАНЕЛЬ КЕРУВАННЯ</span><h1>Симулятор M430C</h1><p>Перевіряй функції монітора у браузері.</p></div>
+      <section class="control-card">
+        <h2>Стан системи</h2>
+        <div class="state-row"><span>Режим</span><b id="mode-value">Очікування</b></div>
+        <div class="state-row"><span>Камера</span><b id="camera-value">Камера 1</b></div>
+        <div class="state-row"><span>Зв'язок</span><b id="audio-value">Неактивний</b></div>
+        <div class="state-row"><span>Замок</span><b id="lock-value">Не активовано</b></div>
+      </section>
+      <section class="control-card">
+        <h2>Зображення та звук</h2>
+        <label class="slider-row">Гучність виклику <output id="volume-out">60%</output><input id="volume" type="range" min="0" max="100" value="60"></label>
+        <label class="slider-row">Яскравість <output id="brightness-out">70%</output><input id="brightness" type="range" min="20" max="120" value="70"></label>
+        <label class="slider-row">Контрастність <output id="contrast-out">100%</output><input id="contrast" type="range" min="50" max="150" value="100"></label>
+        <label class="slider-row">Насиченість <output id="saturation-out">100%</output><input id="saturation" type="range" min="0" max="160" value="100"></label>
+      </section>
+      <section class="control-card actions">
+        <h2>Швидкі дії</h2>
+        <button class="primary" id="simulate-call">Імітувати вхідний виклик</button>
+        <button id="end-call">Завершити виклик</button>
+        <button id="reset">Скинути симулятор</button>
+      </section>
+      <p class="footnote">Модель відтворює частину функцій, описаних у документації VIZIT-M430C. Відео, звук і команди тут синтетичні.</p>
+    </aside>
+  </section>
+</main>
+<script src="m430c.js"></script>
+</body>
+</html>
