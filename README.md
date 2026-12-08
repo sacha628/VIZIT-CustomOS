@@ -1,4 +1,4 @@
-VIZIT-CustomOS
+# VIZIT-CustomOS
 
 Experimental custom firmware concept for the VIZIT BVD-431A intercom.
 
