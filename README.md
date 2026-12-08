@@ -2,16 +2,16 @@
 
 Experimental custom firmware concept for the VIZIT BVD-431A intercom.
 
-Features
+# Features
 
 - Experimental interface customization
 - Firmware development research
 - System functionality exploration
 
-Status
+# Status
 
 Currently a conceptual project. No working firmware is available yet.
 
-License
+# License
 
 MIT License
